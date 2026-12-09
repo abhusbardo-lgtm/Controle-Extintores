@@ -54,7 +54,7 @@ header{background:#990326;color:#fff;border:0;padding:22px 24px}header p{color:#
 <script>
 const db=window.supabase&&window.supabase.createClient('https://xndfhyjgmuqjqwatkdjp.supabase.co','sb_publishable_X7TfQwp14f6XzsIBXJk5cw_OVsUp2S6');
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const TIPOS=['Água (AP)','Espuma mecânica','CO2','Pó BC','Pó ABC','Pó (classe a confirmar)','Classe K'];
+const CAPS=['4 kg','6 kg','8 kg','10 L'],TIPOS=['Água (AP)','Espuma mecânica','CO2','Pó BC','Pó ABC','Pó (classe a confirmar)','Classe K'];
 let online=false,lojas=[],ext=[],sujo=false,atual=null,edit=null,nova=false,filtro='',seg='',busca='';
 const br=d=>d?d.split('-').reverse().join('/'):'';
 const dias=e=>{const h=new Date();h.setHours(0,0,0,0);return Math.min(...[e.venc_recarga,e.venc_teste].filter(Boolean).map(d=>Math.round((new Date(d+'T00:00')-h)/864e5)))};
@@ -129,7 +129,7 @@ function tela(){
   <td>${e.validado_em?'Conferido '+br(e.validado_em):`<button data-ok="${e.id}">Validar</button>`}<td><button data-e="${e.id}">Editar</button> <button data-d="${e.id}">Excluir</button>`).join('')||'<tr><td colspan="12">Nenhum extintor cadastrado.'}</table></div>
   <div class="box"><h3>${f.id?'Editar':'Adicionar'} extintor</h3><form id="fx">
   <label>Tipo<select name="tipo" required><option value="">Selecione</option>${TIPOS.map(t=>`<option ${f.tipo==t?'selected':''}>${t}</option>`).join('')}</select></label>
-  ${campo({qtde:f.qtde||1},'qtde','Quantidade','number','min="1" required')}${campo(f,'capacidade','Capacidade (ex.: 6 kg)')}${campo(f,'local','Local na loja')}${campo(f,'selo','Nº do cilindro / selo')}
+  ${campo({qtde:f.qtde||1},'qtde','Quantidade','number','min="1" required')}<label>Capacidade<select name="capacidade"><option value="">Não informada</option>${[...CAPS,...(f.capacidade&&!CAPS.includes(f.capacidade)?[f.capacidade]:[])].map(c=>`<option ${f.capacidade==c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>${campo(f,'local','Local na loja')}${campo(f,'selo','Nº do cilindro / selo')}
   ${campo(f,'recarga','Última recarga','date')}${campo(f,'venc_recarga','Vencimento da recarga','date','required')}${campo(f,'venc_teste','Vencimento do teste hidrostático','date')}${campo(f,'obs','Observações')}
   <button class="p">Salvar</button></form></div>`;
   $('#volta').onclick=()=>{atual=null;tela()};
